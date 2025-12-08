@@ -3,6 +3,7 @@ import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.metrics import mean_squared_error, r2_score
 from sklearn.preprocessing import StandardScaler
+from pathlib import Path
 
 from src.train_and_test.train_test_split_consumer_credits import get_train_test_split
 
@@ -140,7 +141,6 @@ def evaluate_random_forest(model, scaler, X_train, X_test, y_train, y_test):
 def plot_random_forest_results(df_features, model, scaler, feature_cols):
     """
     Plots actual vs predicted values on the training period.
-    Useful to visually inspect overfitting or trend capturing.
     """
     import matplotlib.pyplot as plt
 
@@ -188,6 +188,18 @@ def plot_random_forest_forecast(df_future):
     plt.tight_layout()
     plt.show()
 
+def save_linear_regression_forecast_to_csv(
+    df_future,
+    filename: str = "forecast_linear_regression.csv",
+):
+    project_root = Path(__file__).resolve().parents[2]
+    output_dir = project_root / "output"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    file_path = output_dir / filename
+    df_future.to_csv(file_path, index_label="date")
+    print(f"Linear Regression forecast saved to: {file_path}")
+
 if __name__ == "__main__":
     model, scaler, df_features, feature_cols = train_random_forest()
     X_train, X_test, y_train, y_test, _, _ = get_train_test_split()
@@ -197,3 +209,4 @@ if __name__ == "__main__":
     print("\nRandom Forest forecast 2025-11 to 2028-01:")
     print(df_future)
     plot_random_forest_forecast(df_future)
+    save_linear_regression_forecast_to_csv(df_future)

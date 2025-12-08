@@ -3,7 +3,6 @@ from src.preprocessing.parse_consumer_credits import parse
 
 def plot_series():
     df = parse()
-    """Simple line plot + 12-month rolling mean."""
     plt.figure(figsize=(12, 6))
     plt.plot(df.index, df["volume_mil_lei"], label="Volume credite noi (mil. lei)")
 

@@ -3,11 +3,10 @@ import pdfplumber
 import pandas as pd
 from pathlib import Path
 
-PDF_PATH = Path("../../dataset/consumer_credits.pdf")
-
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+PDF_PATH = PROJECT_ROOT / "dataset" / "consumer_credits.pdf"
 
 def extract_text_from_pdf(pdf_path: Path) -> str:
-    """Concatenate text from all pages of the PDF."""
     all_text = []
     with pdfplumber.open(pdf_path) as pdf:
         for page in pdf.pages:
@@ -16,10 +15,6 @@ def extract_text_from_pdf(pdf_path: Path) -> str:
 
 
 def extract_series(text: str):
-    """
-    Extract the numeric series for consumer loans (1–2 years)
-    from the full PDF text in a robust way.
-    """
     text_lower = text.lower()
 
     start_phrase = "persoane fizice"
@@ -49,9 +44,6 @@ def extract_series(text: str):
 
 
 def build_dataframe(values):
-    """
-    Build a DataFrame with a monthly date index starting Jan 2013.
-    """
     start_date = "2013-01-01"
     periods = len(values)
 

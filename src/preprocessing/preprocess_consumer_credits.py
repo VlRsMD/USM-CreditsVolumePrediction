@@ -5,7 +5,7 @@ from src.preprocessing.parse_consumer_credits import parse
 
 def preprocess_timeseries(plot_diagnostics: bool = True):
     """
-    Full preprocessing pipeline:
+    Preprocessing pipeline:
     - ensure continuous monthly index
     - handle missing values
     - detect & treat outliers (IQR clipping)
